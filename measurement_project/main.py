@@ -16,11 +16,11 @@ def init_session() -> int:
     session_number = 1
 
     if LOG_FILE.exists():
-        with open("LOG_FILE", "r", encoding="utf-8") as f:
+        with open(LOG_FILE, "r", encoding="utf-8") as f:
             content = f.read()
             session_number = content.count("=== СЕССИЯ") + 1
 
-        with open("LOG_FILE", "a", encoding="utf-8") as f:
+        with open(LOG_FILE, "a", encoding="utf-8") as f:
             prefix = "\n" if session_number > 1 else ""
             f.write(f"{prefix}=== СЕССИЯ {session_number} === \n")
 
