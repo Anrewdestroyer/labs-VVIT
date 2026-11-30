@@ -12,7 +12,7 @@ with open("config.json", "r", encoding="utf-8") as file:
 LOG_FILE = Path(config["log_file"])
 
 
-def init_session() int:
+def init_session() -> int:
     session_number = 1
 
     if LOG_FILE.exists():
@@ -42,7 +42,7 @@ def main():
     file_path = Path(config["data_file"])
 
     try:
-        numbers = reader_numbers(file path)
+        numbers = reader_numbers(file_path)
         validator_numbers(numbers)
     except FileNotFoundError:
         logging.error("Нет такого файла")
