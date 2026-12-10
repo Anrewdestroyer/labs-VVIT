@@ -10,4 +10,4 @@ class Truck(Vehicle):
 
     def move(self, distance: float):
         base = super().move(distance)
-        print(f" {base}")
+        return (f" {base}")

@@ -2,6 +2,8 @@ from models.vehicle import Vehicle
 from models.car import Car
 from models.motorcycle import Motorcycle
 from models.truck import Truck
+from garage import Garage
+from models.electric_car import Electir_car
 
 def Number_2():
     print("№2")
@@ -101,6 +103,73 @@ def Number_8():
     moto.accelerate(30)
     moto.move(210)
         
-    
+def Number_9():
+    print("№9")
+
+    car = Car("Toyota", "Camry", 2013, 4)
+    moto = Motorcycle("Yamaha", "YZF-R1", 2010, False)
+    truck = Truck("KAMAZ", "5490", 2019, 18)
+
+    car.accelerate(80)
+    truck.accelerate(50)
+    moto.accelerate(120)
+
+    vehicles = [car, truck, moto]
+
+    for v in vehicles:
+
+        print(f"Информация: {v.get_info()}")
+        print(f"Путь: {v.move(4800)}")
+
+def Number_10():
+    print("№10")
+
+    garage = Garage()
+
+    car1 = Car("Ford", "Raptor", 2015, 4)
+    car2 = Car("Ford", "Focus", 2021, 5)
+    moto = Motorcycle("Ural", "Gear-Up", 2022, True)
+    truck = Truck("Volvo", "FMX", 2023, 32)
+
+    garage.add_vehicle(car1)
+    garage.add_vehicle(car2)
+    garage.add_vehicle(truck)
+    garage.add_vehicle(moto)
+
+    print("В гараже: ")
+    garage.show_all()
+
+    print("Поиск по марке(Ural): ")
+    found = garage.find_by_brand("Ural")
+    for item in found:
+        print("Нашел: ", {item.get_info()})
+
+    print("Удаление Ford Focus из гаража")
+    garage.remove_vehicle(car2)
+
+    print("Итоговое содержимое гаража: ")
+    garage.show_all()
+
+def Number_12():
+    print("№12")
+
+    electriccar = Electir_car("Tesla", "Model S", 2019, 150)
+
+    electriccar.accelerate(125)
+
+    print("Информация об объекте нового класса:")
+    print(electriccar.get_info())
+
+    print("Проверка метода move(): ")
+    print(electriccar.move(250))
+
+    print("Внос нового класса в гараж: ")
+    garage = Garage()
+    garage.add_vehicle(Car("Ford", "Fiesta", 2012, 2))
+    garage.add_vehicle(electriccar)
+
+    garage.show_all()
+
+
 if __name__ == "__main__":
-    Number_8()
+    Number_12()
